@@ -1,0 +1,12 @@
+[build]
+  command = "npm run build"
+  publish = "dist/tatse-africa/browser"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Application mono-page : toute URL renvoie index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

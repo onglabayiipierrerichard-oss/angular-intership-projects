@@ -1,0 +1,102 @@
+{
+    "categories": [
+        {
+            "id": "sale",
+            "titre": "Salé",
+            "sousTitre": "Plats traditionnels"
+        },
+        {
+            "id": "epice",
+            "titre": "Épicé",
+            "sousTitre": "Ça pimente !"
+        },
+        {
+            "id": "fast-food",
+            "titre": "Fast-food",
+            "sousTitre": "Rapide et gourmand"
+        }
+    ],
+    "plats": [
+        {
+            "id": "ndole",
+            "categorie": "sale",
+            "nom": "Ndolé",
+            "description": "Le classique camerounais : feuilles de ndolé, pâte d'arachide et viande tendre.",
+            "prix": 3500,
+            "image": "img/ndole.webp",
+            "alt": "Ndolé aux feuilles amères et à la viande"
+        },
+        {
+            "id": "egusi",
+            "categorie": "sale",
+            "nom": "Egusi",
+            "description": "Soupe de graines de courge aux épinards, mijotée avec de généreux morceaux de bœuf.",
+            "prix": 3000,
+            "image": "img/egusi.webp",
+            "alt": "Soupe d'egusi aux épinards et à la viande"
+        },
+        {
+            "id": "sauce-boeuf",
+            "categorie": "sale",
+            "nom": "Sauce de bœuf",
+            "description": "Bœuf mijoté dans une sauce riche et parfumée, relevé de coriandre fraîche.",
+            "prix": 3500,
+            "image": "img/sauce-boeuf.webp",
+            "alt": "Sauce de bœuf à la coriandre"
+        },
+        {
+            "id": "soupe-tripes",
+            "categorie": "epice",
+            "nom": "Soupe de tripes",
+            "description": "Tripes et viande dans un bouillon fumant, ciboule et piment frais.",
+            "prix": 2500,
+            "image": "img/soupe-tripes.webp",
+            "alt": "Soupe de tripes pimentée"
+        },
+        {
+            "id": "jollof",
+            "categorie": "epice",
+            "nom": "Jollof rice épicé",
+            "description": "Riz jollof parfumé avec poulet grillé, relevé d'épices et de piments.",
+            "prix": 3000,
+            "image": "img/jollof.webp",
+            "alt": "Jollof rice épicé avec poulet grillé"
+        },
+        {
+            "id": "pepper-soup",
+            "categorie": "epice",
+            "nom": "Pepper soup",
+            "description": "Bouillon de bœuf aux épices et au piment, pour les amateurs de sensations fortes.",
+            "prix": 3000,
+            "image": "img/pepper-soup.webp",
+            "alt": "Pepper soup de bœuf au piment"
+        },
+        {
+            "id": "burger",
+            "categorie": "fast-food",
+            "nom": "Burger maison",
+            "description": "Pain briochet, steak juteux, salade, tomate et sauce crémeuse.",
+            "prix": 2500,
+            "image": "img/burger.webp",
+            "alt": "Burger garni de salade, tomate et sauce"
+        },
+        {
+            "id": "poulet-frites",
+            "categorie": "fast-food",
+            "nom": "Poulet frit & frites",
+            "description": "Poulet croustillant doré, frites fraîches et sauce tomate.",
+            "prix": 3000,
+            "image": "img/poulet-frites.webp",
+            "alt": "Poulet frit croustillant et frites"
+        },
+        {
+            "id": "ailes-bbq",
+            "categorie": "fast-food",
+            "nom": "Ailes de poulet BBQ",
+            "description": "Ailes caramélisées sauce barbecue, servies avec deux sauces à tremper.",
+            "prix": 2800,
+            "image": "img/ailes-bbq.webp",
+            "alt": "Ailes de poulet sauce barbecue"
+        }
+    ]
+}

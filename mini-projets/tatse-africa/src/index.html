@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Tatse Africa | Restaurant</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tatse Africa : ndolé, egusi, pepper soup, burgers et poulet frit. Découvrez le menu et commandez par WhatsApp.">
+  <meta name="theme-color" content="#0a0a0a">
+
+  <!-- Aperçu lors d'un partage (WhatsApp, Facebook...) -->
+  <meta property="og:title" content="Tatse Africa | Restaurant">
+  <meta property="og:description" content="Plats africains, épicés et fast-food. Commandez par WhatsApp.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="img/burger.webp">
+
+  <!-- Polices : Roboto (texte) + Material Icons (icônes des composants Material) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons&display=swap">
+
+  <!-- Applique le thème enregistré AVANT le rendu (évite le flash clair/sombre). Défaut : sombre. -->
+  <script>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem('tatse-theme') === 'light' ? 'light' : 'dark';
+    } catch (e) {
+      document.documentElement.dataset.theme = 'dark';
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#menu">Aller au menu</a>
+  <app-root></app-root>
+</body>
+</html>

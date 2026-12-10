@@ -1,0 +1,21 @@
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        # Angular 19 demande Node 18.19+ / 20.11+ : on force Node 20 sur l'image de build
+        - nvm install 20
+        - nvm use 20
+        # Une fois package-lock.json versé dans le dépôt, remplacer par : npm ci
+        - npm install
+    build:
+      commands:
+        - npm run build
+  artifacts:
+    # Angular 19 (builder "application") écrit le site dans le sous-dossier "browser"
+    baseDirectory: dist/tatse-africa/browser
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - node_modules/**/*
