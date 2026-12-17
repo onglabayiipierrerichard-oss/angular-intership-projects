@@ -1,0 +1,118 @@
+
+<main class="detail-page">
+
+  <a routerLink="/" class="back-link">
+    <mat-icon>arrow_back</mat-icon>
+    Retour aux offres
+  </a>
+
+  @if (loading) {
+    <section class="state-container">
+      <mat-spinner diameter="45"></mat-spinner>
+      <p>Chargement du détail de l'offre...</p>
+    </section>
+  } @else if (errorMessage) {
+    <section class="state-container">
+      <mat-icon>error_outline</mat-icon>
+      <p>{{ errorMessage }}</p>
+      <button mat-flat-button color="primary" routerLink="/">
+        Retour aux offres
+      </button>
+    </section>
+  } @else if (offer) {
+
+    <header class="detail-header">
+      <p class="eyebrow">{{ offer.companyName }}</p>
+      <h1>{{ offer.title }}</h1>
+
+      <div class="offer-meta">
+        <span>
+          <mat-icon>location_on</mat-icon>
+          {{ offer.city }}
+        </span>
+
+        @if (offer.employmentType) {
+          <span>
+            <mat-icon>work</mat-icon>
+            {{ offer.employmentType }}
+          </span>
+        }
+
+        @if (offer.publishedAt) {
+          <span>
+            <mat-icon>calendar_today</mat-icon>
+            {{ offer.publishedAt | date:'dd/MM/yyyy' }}
+          </span>
+        }
+      </div>
+    </header>
+
+    <div class="detail-content">
+
+      <mat-card class="detail-card">
+        <mat-card-content>
+          <h2>Description du poste</h2>
+          <p class="description">{{ offer.description }}</p>
+
+          @if (offer.missions?.length) {
+            <h2>Missions principales</h2>
+            <ul>
+              @for (mission of offer.missions; track mission) {
+                <li>{{ mission }}</li>
+              }
+            </ul>
+          }
+
+          @if (offer.requiredSkills?.length) {
+            <h2>Compétences recherchées</h2>
+            <div class="skills">
+              @for (skill of offer.requiredSkills; track skill) {
+                <span class="skill">{{ skill }}</span>
+              }
+            </div>
+          }
+
+          @if (offer.profile) {
+            <h2>Profil recherché</h2>
+            <p>{{ offer.profile }}</p>
+          }
+
+          @if (offer.companyDescription) {
+            <h2>À propos de l'entreprise</h2>
+            <p>{{ offer.companyDescription }}</p>
+          }
+        </mat-card-content>
+      </mat-card>
+
+      <aside>
+        <mat-card class="application-card">
+          <mat-card-content>
+            <h2>Candidature</h2>
+
+            @if (offer.applicationDeadline) {
+              <p>
+                Date limite :
+                <strong>{{ offer.applicationDeadline | date:'dd/MM/yyyy' }}</strong>
+              </p>
+            }
+
+            @if (offer.applicationUrl) {
+              <a
+                mat-flat-button
+                color="primary"
+                class="apply-button"
+                [href]="offer.applicationUrl"
+                target="_blank"
+                rel="noopener noreferrer">
+                Postuler à cette offre
+              </a>
+            } @else {
+              <p>Les informations de candidature ne sont pas encore disponibles.</p>
+            }
+          </mat-card-content>
+        </mat-card>
+      </aside>
+
+    </div>
+  }
+</main>

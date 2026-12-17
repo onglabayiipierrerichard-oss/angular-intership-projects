@@ -1,0 +1,293 @@
+
+openapi: 3.0.3
+
+info:
+  title: Formuloo Jobs API
+  version: 1.0.0
+  description: API de consultation et de recherche des offres d'emploi.
+
+servers:
+  - url: http://127.0.0.1:4010
+    description: Serveur mock Prism local
+
+tags:
+  - name: Offers
+    description: Consultation et recherche des offres d'emploi.
+
+paths:
+  /offers:
+    get:
+      tags:
+        - Offers
+      operationId: getOffers
+      summary: Récupérer la liste des offres
+      description: Retourne les offres disponibles avec des filtres et une pagination.
+      parameters:
+        - name: search
+          in: query
+          required: false
+          description: Recherche textuelle dans les offres.
+          schema:
+            type: string
+
+        - name: city
+          in: query
+          required: false
+          description: Filtrer les offres par ville.
+          schema:
+            type: string
+
+        - name: employmentType
+          in: query
+          required: false
+          description: Filtrer par type de contrat.
+          schema:
+            $ref: '#/components/schemas/EmploymentType'
+
+        - name: page
+          in: query
+          required: false
+          description: Numéro de page.
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+
+        - name: pageSize
+          in: query
+          required: false
+          description: Nombre d'offres par page.
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 10
+
+      responses:
+        '200':
+          description: Liste des offres récupérée avec succès.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OfferListResponse'
+              example:
+                items:
+                  - id: offer-001
+                    title: Développeur Frontend Angular
+                    companyName: Formuloo
+                    city: Douala
+                    employmentType: internship
+                    publishedAt: '2026-12-10T09:00:00Z'
+                  - id: offer-002
+                    title: Développeur Backend Node.js
+                    companyName: Tech Africa
+                    city: Yaoundé
+                    employmentType: full_time
+                    publishedAt: '2026-12-12T10:00:00Z'
+                pagination:
+                  page: 1
+                  pageSize: 10
+                  totalItems: 2
+                  totalPages: 1
+
+        '400':
+          description: Paramètres de recherche invalides.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+        '500':
+          description: Erreur interne du serveur.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /offers/{id}:
+    get:
+      tags:
+        - Offers
+      operationId: getOfferById
+      summary: Récupérer le détail d'une offre
+      description: Retourne les informations complètes d'une offre à partir de son identifiant.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Identifiant unique de l'offre.
+          schema:
+            type: string
+
+      responses:
+        '200':
+          description: Détail de l'offre récupéré avec succès.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OfferDetail'
+              example:
+                id: offer-001
+                title: Développeur Frontend Angular
+                companyName: Formuloo
+                city: Douala
+                description: Nous recherchons un développeur frontend pour rejoindre notre équipe.
+                employmentType: internship
+                missions:
+                  - Développer des interfaces avec Angular.
+                  - Participer à la maintenance de l'application.
+                  - Collaborer avec l'équipe technique.
+                requiredSkills:
+                  - Angular
+                  - TypeScript
+                  - HTML
+                  - CSS
+                profile: Étudiant en développement frontend ou développeur junior.
+                companyDescription: Entreprise spécialisée dans les solutions numériques.
+                publishedAt: '2026-12-10T09:00:00Z'
+                applicationDeadline: '2027-01-15'
+                applicationUrl: 'https://formuloo.com/careers'
+
+        '404':
+          description: Offre introuvable.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+        '500':
+          description: Erreur interne du serveur.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  schemas:
+
+    EmploymentType:
+      type: string
+      description: Type de contrat proposé.
+      enum:
+        - internship
+        - full_time
+        - part_time
+        - freelance
+
+    OfferSummary:
+      type: object
+      description: Informations essentielles d'une offre.
+      required:
+        - id
+        - title
+        - companyName
+        - city
+      properties:
+        id:
+          type: string
+          example: offer-001
+        title:
+          type: string
+          example: Développeur Frontend Angular
+        companyName:
+          type: string
+          example: Formuloo
+        city:
+          type: string
+          example: Douala
+        employmentType:
+          $ref: '#/components/schemas/EmploymentType'
+        publishedAt:
+          type: string
+          format: date-time
+          example: '2026-12-10T09:00:00Z'
+
+    OfferDetail:
+      type: object
+      description: Informations complètes d'une offre.
+      required:
+        - id
+        - title
+        - companyName
+        - city
+        - description
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        companyName:
+          type: string
+        city:
+          type: string
+        description:
+          type: string
+        employmentType:
+          $ref: '#/components/schemas/EmploymentType'
+        missions:
+          type: array
+          items:
+            type: string
+        requiredSkills:
+          type: array
+          items:
+            type: string
+        profile:
+          type: string
+        companyDescription:
+          type: string
+        publishedAt:
+          type: string
+          format: date-time
+        applicationDeadline:
+          type: string
+          format: date
+        applicationUrl:
+          type: string
+          format: uri
+
+    OfferListResponse:
+      type: object
+      required:
+        - items
+        - pagination
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/OfferSummary'
+        pagination:
+          $ref: '#/components/schemas/Pagination'
+
+    Pagination:
+      type: object
+      required:
+        - page
+        - pageSize
+        - totalItems
+        - totalPages
+      properties:
+        page:
+          type: integer
+          minimum: 1
+        pageSize:
+          type: integer
+          minimum: 1
+        totalItems:
+          type: integer
+          minimum: 0
+        totalPages:
+          type: integer
+          minimum: 0
+
+    ErrorResponse:
+      type: object
+      required:
+        - message
+      properties:
+        message:
+          type: string
+          example: Une erreur est survenue.
+        code:
+          type: string
+          example: RESOURCE_NOT_FOUND
