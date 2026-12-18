@@ -9,7 +9,8 @@
     "test": "ng test",
     "lint": "ng lint",
     "api:generate": "ng-openapi-gen",
-    "api:mock": "prism mock contracts/openapi.yaml --port 4010"
+    "api:mock": "prism mock contracts/openapi.yaml --port 4010",
+    "api:mock:production": "prism mock contracts/openapi.yaml --host 0.0.0.0 --port 10000"
   },
   "prettier": {
     "printWidth": 100,
