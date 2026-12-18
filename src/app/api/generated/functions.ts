@@ -5,3 +5,7 @@ export type { GetOffers$Params as GetOffers$Params } from './fn/offers/get-offer
 export { getOffers as getOffers } from './fn/offers/get-offers';
 export type { GetOfferById$Params as GetOfferById$Params } from './fn/offers/get-offer-by-id';
 export { getOfferById as getOfferById } from './fn/offers/get-offer-by-id';
+export type { GetMyApplications$Params as GetMyApplications$Params } from './fn/applications/get-my-applications';
+export { getMyApplications as getMyApplications } from './fn/applications/get-my-applications';
+export type { CreateApplication$Params as CreateApplication$Params } from './fn/applications/create-application';
+export { createApplication as createApplication } from './fn/applications/create-application';

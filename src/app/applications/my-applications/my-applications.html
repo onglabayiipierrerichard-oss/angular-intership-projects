@@ -1,0 +1,69 @@
+<main class="dashboard-page">
+  <a routerLink="/" class="back-link">
+    <mat-icon>arrow_back</mat-icon>
+    Retour aux offres
+  </a>
+
+  <header class="dashboard-header">
+    <p class="eyebrow">FORMULOO JOBS</p>
+    <h1>Mes candidatures</h1>
+    <p class="subtitle">Suivez l'avancement de vos candidatures.</p>
+  </header>
+
+  @if (loading()) {
+    <section class="state-container" aria-live="polite">
+      <mat-spinner diameter="45"></mat-spinner>
+      <p>Chargement de vos candidatures...</p>
+    </section>
+  } @else if (errorMessage()) {
+    <section class="state-container" role="alert">
+      <mat-icon>error_outline</mat-icon>
+      <p>{{ errorMessage() }}</p>
+      <button mat-flat-button color="primary" type="button" (click)="loadApplications()">
+        Réessayer
+      </button>
+    </section>
+  } @else if (applications().length === 0) {
+    <section class="state-container">
+      <mat-icon>inbox</mat-icon>
+      <h2>Aucune candidature pour le moment</h2>
+      <p>Parcourez les offres et postulez à celle qui vous correspond.</p>
+      <a mat-flat-button color="primary" routerLink="/">Voir les offres</a>
+    </section>
+  } @else {
+    <section class="results-heading">
+      <h2>Candidatures</h2>
+      <span>{{ applications().length }} candidature(s)</span>
+    </section>
+
+    <ul class="applications-list">
+      @for (application of applications(); track application.id) {
+        <li>
+          <mat-card class="application-item">
+            <mat-card-content>
+              <div class="application-main">
+                <a class="offer-link" [routerLink]="['/offers', application.offerId]">
+                  {{ application.offerTitle }}
+                </a>
+                <span class="company">{{ application.companyName }}</span>
+                <span class="date">
+                  Envoyée le {{ application.submittedAt | date: 'dd/MM/yyyy' }}
+                </span>
+                @if (application.cvFileName) {
+                  <span class="cv">
+                    <mat-icon>description</mat-icon>
+                    {{ application.cvFileName }}
+                  </span>
+                }
+              </div>
+
+              <span class="status" [class]="'status status-' + application.status">
+                {{ statusLabel(application.status) }}
+              </span>
+            </mat-card-content>
+          </mat-card>
+        </li>
+      }
+    </ul>
+  }
+</main>

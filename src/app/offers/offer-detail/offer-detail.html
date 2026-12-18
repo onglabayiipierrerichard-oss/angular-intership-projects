@@ -96,19 +96,13 @@
               </p>
             }
 
-            @if (offer.applicationUrl) {
-              <a
-                mat-flat-button
-                color="primary"
-                class="apply-button"
-                [href]="offer.applicationUrl"
-                target="_blank"
-                rel="noopener noreferrer">
-                Postuler à cette offre
-              </a>
-            } @else {
-              <p>Les informations de candidature ne sont pas encore disponibles.</p>
-            }
+            <a
+              mat-flat-button
+              color="primary"
+              class="apply-button"
+              [routerLink]="['/offers', offer.id, 'apply']">
+              Postuler à cette offre
+            </a>
           </mat-card-content>
         </mat-card>
       </aside>

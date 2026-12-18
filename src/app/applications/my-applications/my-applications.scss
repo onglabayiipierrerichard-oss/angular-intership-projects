@@ -1,0 +1,182 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #f5f5f7;
+}
+
+.dashboard-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 32px;
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.dashboard-header {
+  margin-bottom: 32px;
+
+  .eyebrow {
+    color: #2563eb;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin: 0 0 8px;
+  }
+
+  h1 {
+    margin: 0 0 8px;
+    font-size: clamp(28px, 4vw, 40px);
+    color: #172033;
+  }
+
+  .subtitle {
+    margin: 0;
+    color: #64748b;
+  }
+}
+
+.results-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 16px;
+
+  h2 {
+    margin: 0;
+    font-size: 20px;
+    color: #172033;
+  }
+
+  span {
+    color: #64748b;
+    font-size: 14px;
+  }
+}
+
+.applications-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.application-item {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: none;
+
+  mat-card-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+  }
+}
+
+.application-main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+
+  .offer-link {
+    color: #172033;
+    font-weight: 700;
+    font-size: 17px;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+    }
+  }
+
+  .company,
+  .date {
+    color: #64748b;
+    font-size: 14px;
+  }
+
+  .cv {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: #64748b;
+    font-size: 13px;
+    word-break: break-all;
+
+    mat-icon {
+      font-size: 16px;
+      width: 16px;
+      height: 16px;
+    }
+  }
+}
+
+// Statuts : couleur + libellé texte (l'info ne repose pas sur la seule couleur).
+.status {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  background: #e2e8f0;
+  color: #1e293b;
+
+  &.status-submitted {
+    background: #dbeafe;
+    color: #1e3a8a;
+  }
+
+  &.status-in_review {
+    background: #fef3c7;
+    color: #78350f;
+  }
+
+  &.status-interview {
+    background: #ede9fe;
+    color: #4c1d95;
+  }
+
+  &.status-accepted {
+    background: #dcfce7;
+    color: #14532d;
+  }
+
+  &.status-rejected {
+    background: #fee2e2;
+    color: #7f1d1d;
+  }
+}
+
+.state-container {
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  color: #64748b;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .dashboard-page {
+    padding: 24px 16px;
+  }
+
+  .application-item mat-card-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

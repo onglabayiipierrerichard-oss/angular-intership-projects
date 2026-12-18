@@ -1,0 +1,123 @@
+<main class="form-page">
+  <a [routerLink]="offerId ? ['/offers', offerId] : ['/']" class="back-link">
+    <mat-icon>arrow_back</mat-icon>
+    Retour à l'offre
+  </a>
+
+  @if (loadingOffer()) {
+    <section class="state-container" aria-live="polite">
+      <mat-spinner diameter="45"></mat-spinner>
+      <p>Chargement de l'offre...</p>
+    </section>
+  } @else if (offerError()) {
+    <section class="state-container" role="alert">
+      <mat-icon>error_outline</mat-icon>
+      <p>{{ offerError() }}</p>
+      <a mat-flat-button routerLink="/">Retour aux offres</a>
+    </section>
+  } @else if (offer(); as currentOffer) {
+    <header class="form-header">
+      <p class="eyebrow">{{ currentOffer.companyName }}</p>
+      <h1>Postuler : {{ currentOffer.title }}</h1>
+      <p class="subtitle">{{ currentOffer.city }}</p>
+    </header>
+
+    <mat-card class="form-card">
+      <mat-card-content>
+        <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Lettre de motivation</mat-label>
+            <textarea
+              matInput
+              rows="10"
+              formControlName="coverLetter"
+              placeholder="Présentez votre parcours et votre motivation pour ce poste"
+            ></textarea>
+            <mat-hint align="end">
+              {{ form.controls.coverLetter.value.length }} / {{ coverLetterMax }}
+            </mat-hint>
+            @if (form.controls.coverLetter.hasError('required')) {
+              <mat-error>La lettre de motivation est obligatoire.</mat-error>
+            } @else if (form.controls.coverLetter.hasError('minlength')) {
+              <mat-error>
+                La lettre doit contenir au moins {{ coverLetterMin }} caractères.
+              </mat-error>
+            } @else if (form.controls.coverLetter.hasError('maxlength')) {
+              <mat-error>
+                La lettre ne peut pas dépasser {{ coverLetterMax }} caractères.
+              </mat-error>
+            }
+          </mat-form-field>
+
+          <div class="file-field">
+            <span class="file-label" id="cv-label">CV</span>
+
+            <input
+              #fileInput
+              id="cv-input"
+              class="file-input"
+              type="file"
+              accept=".pdf,.doc,.docx"
+              aria-labelledby="cv-label"
+              aria-describedby="cv-hint cv-error"
+              (change)="onFileSelected($event)"
+            />
+
+            <button
+              mat-stroked-button
+              type="button"
+              class="file-button"
+              (click)="fileInput.click()"
+            >
+              <mat-icon>upload_file</mat-icon>
+              {{ form.controls.cv.value ? 'Changer de fichier' : 'Joindre mon CV' }}
+            </button>
+
+            @if (form.controls.cv.value; as cvFile) {
+              <span class="file-name">
+                <mat-icon>description</mat-icon>
+                {{ cvFile.name }}
+              </span>
+            }
+
+            <p class="field-hint" id="cv-hint">
+              PDF, DOC ou DOCX — {{ cvMaxSizeMb }} Mo maximum.
+            </p>
+
+            <div id="cv-error">
+              @if (form.controls.cv.touched && form.controls.cv.invalid) {
+                <p class="field-error" role="alert">
+                  @if (form.controls.cv.hasError('required')) {
+                    Le CV est obligatoire.
+                  } @else if (form.controls.cv.hasError('cvType')) {
+                    Format non accepté : joignez un fichier PDF, DOC ou DOCX.
+                  } @else if (form.controls.cv.hasError('cvSize')) {
+                    Le fichier dépasse {{ cvMaxSizeMb }} Mo.
+                  }
+                </p>
+              }
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <a mat-button [routerLink]="['/offers', currentOffer.id]">Annuler</a>
+
+            <button
+              mat-flat-button
+              color="primary"
+              type="submit"
+              [disabled]="submitting()"
+            >
+              @if (submitting()) {
+                <mat-spinner diameter="20" class="button-spinner"></mat-spinner>
+                Envoi en cours...
+              } @else {
+                Envoyer ma candidature
+              }
+            </button>
+          </div>
+        </form>
+      </mat-card-content>
+    </mat-card>
+  }
+</main>

@@ -162,8 +162,173 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
 
+  # ---------------------------------------------------------------------------
+  # PROPOSITION (Ticket 2) : routes de candidature, à valider avec l'équipe Backend.
+  # ---------------------------------------------------------------------------
+  /applications:
+    post:
+      tags:
+        - Applications
+      operationId: createApplication
+      summary: Postuler à une offre
+      description: >-
+        Envoie une candidature (lettre de motivation + CV) pour une offre.
+        La requête est de type multipart/form-data.
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CreateApplicationRequest'
+            encoding:
+              cv:
+                contentType: application/pdf, application/msword, application/vnd.openxmlformats-officedocument.wordprocessingml.document
+      responses:
+        '201':
+          description: Candidature enregistrée avec succès.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Application'
+              example:
+                id: app-001
+                offerId: offer-001
+                offerTitle: Développeur Frontend Angular
+                companyName: Formuloo
+                status: submitted
+                submittedAt: '2026-12-18T08:30:00Z'
+                cvFileName: cv-pierre.pdf
+        '400':
+          description: Données invalides (champ manquant, fichier non accepté).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Offre introuvable.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: Une candidature existe déjà pour cette offre.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Erreur interne du serveur.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+    get:
+      tags:
+        - Applications
+      operationId: getMyApplications
+      summary: Récupérer mes candidatures
+      description: Retourne les candidatures du candidat connecté, avec leur statut.
+      responses:
+        '200':
+          description: Liste des candidatures récupérée avec succès.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApplicationListResponse'
+              example:
+                items:
+                  - id: app-001
+                    offerId: offer-001
+                    offerTitle: Développeur Frontend Angular
+                    companyName: Formuloo
+                    status: submitted
+                    submittedAt: '2026-12-18T08:30:00Z'
+                    cvFileName: cv-pierre.pdf
+                  - id: app-002
+                    offerId: offer-002
+                    offerTitle: Développeur Backend Node.js
+                    companyName: Tech Africa
+                    status: interview
+                    submittedAt: '2026-12-15T14:10:00Z'
+                    cvFileName: cv-pierre.pdf
+        '500':
+          description: Erreur interne du serveur.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
 components:
   schemas:
+
+    ApplicationStatus:
+      type: string
+      description: Statut d'une candidature.
+      enum:
+        - submitted
+        - in_review
+        - interview
+        - accepted
+        - rejected
+
+    CreateApplicationRequest:
+      type: object
+      description: Corps multipart d'une candidature.
+      required:
+        - offerId
+        - coverLetter
+        - cv
+      properties:
+        offerId:
+          type: string
+          description: Identifiant de l'offre visée.
+        coverLetter:
+          type: string
+          minLength: 50
+          maxLength: 3000
+          description: Lettre de motivation.
+        cv:
+          type: string
+          format: binary
+          description: CV du candidat (PDF, DOC ou DOCX, 5 Mo maximum).
+
+    Application:
+      type: object
+      description: Candidature déposée par le candidat.
+      required:
+        - id
+        - offerId
+        - offerTitle
+        - companyName
+        - status
+        - submittedAt
+      properties:
+        id:
+          type: string
+        offerId:
+          type: string
+        offerTitle:
+          type: string
+        companyName:
+          type: string
+        status:
+          $ref: '#/components/schemas/ApplicationStatus'
+        submittedAt:
+          type: string
+          format: date-time
+        cvFileName:
+          type: string
+
+    ApplicationListResponse:
+      type: object
+      required:
+        - items
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Application'
 
     EmploymentType:
       type: string
